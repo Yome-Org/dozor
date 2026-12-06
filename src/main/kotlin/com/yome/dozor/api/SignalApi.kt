@@ -4,8 +4,8 @@ import com.yome.dozor.domain.Severity
 import com.yome.dozor.engine.SignalIngestionResult
 import com.yome.dozor.engine.SignalIngestionService
 import com.yome.dozor.engine.SignalIngestionStatus
-import io.ktor.http.HttpStatusCode
 import io.ktor.http.ContentType
+import io.ktor.http.HttpStatusCode
 import io.ktor.serialization.kotlinx.json.json
 import io.ktor.server.application.Application
 import io.ktor.server.application.call
@@ -24,9 +24,7 @@ fun Application.configureSignalApi(ingestion: SignalIngestionService) {
   install(ContentNegotiation) { json() }
 
   routing {
-    get("/healthcheck") {
-      call.respondText("""{"status":"ok"}""", ContentType.Application.Json)
-    }
+    get("/healthcheck") { call.respondText("""{"status":"ok"}""", ContentType.Application.Json) }
 
     post("/signal") {
       val request =
