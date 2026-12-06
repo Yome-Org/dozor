@@ -6,9 +6,10 @@ updates:
       interval: "weekly"
     open-pull-requests-limit: 10
     groups:
-      all-dependencies:
-        patterns:
-          - "*"
+      npm-minor-patch:
+        update-types: ["minor", "patch"]
+      npm-major:
+        update-types: ["major"]
 
   - package-ecosystem: "docker"
     directories:
@@ -18,19 +19,28 @@ updates:
       interval: "weekly"
     open-pull-requests-limit: 10
     groups:
-      all-dependencies:
-        patterns:
-          - "*"
+      docker-minor-patch:
+        update-types: ["minor", "patch"]
+      docker-major:
+        update-types: ["major"]
 
   - package-ecosystem: "docker-compose"
     directory: "/docker"
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 10
+    ignore:
+      - dependency-name: "mongo"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "postgres"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "redis"
+        update-types: ["version-update:semver-major"]
     groups:
-      all-dependencies:
-        patterns:
-          - "*"
+      compose-minor-patch:
+        update-types: ["minor", "patch"]
+      compose-major:
+        update-types: ["major"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -38,9 +48,10 @@ updates:
       interval: "weekly"
     open-pull-requests-limit: 10
     groups:
-      all-dependencies:
-        patterns:
-          - "*"
+      actions-minor-patch:
+        update-types: ["minor", "patch"]
+      actions-major:
+        update-types: ["major"]
 
   - package-ecosystem: "gradle"
     directory: "/"
@@ -48,6 +59,7 @@ updates:
       interval: "weekly"
     open-pull-requests-limit: 10
     groups:
-      all-dependencies:
-        patterns:
-          - "*"
+      gradle-minor-patch:
+        update-types: ["minor", "patch"]
+      gradle-major:
+        update-types: ["major"]
