@@ -6,7 +6,6 @@ import com.yome.dozor.engine.EvaluationEngine
 import com.yome.dozor.engine.EvaluationResult
 import com.yome.dozor.engine.EvaluationRuntimeLoop
 import com.yome.dozor.engine.InMemoryDirtyComponentStore
-import com.yome.dozor.engine.NoopTemporalBucketStore
 import com.yome.dozor.engine.SignalAppendResult
 import com.yome.dozor.engine.SignalIngestionRepository
 import com.yome.dozor.engine.SignalIngestionService
@@ -115,7 +114,6 @@ class HealthSchedulerTest {
     return SignalIngestionService(
       componentByName = mapOf("postgres" to componentId("postgres")),
       repository = repository,
-      temporalBucketStore = NoopTemporalBucketStore(),
       runtimeLoop = runtimeLoop,
     )
   }
