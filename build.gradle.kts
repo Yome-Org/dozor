@@ -20,7 +20,8 @@ dependencies {
   implementation("org.postgresql:postgresql:42.7.12")
   implementation("org.flywaydb:flyway-core:10.20.1")
   implementation("org.flywaydb:flyway-database-postgresql:10.20.1")
-  // GHSA-7hhh-6rmp-j9qf is fixed in 2.18.11; 2.18.12 also includes the upstream fix for CVE-2026-110879.
+  // GHSA-7hhh-6rmp-j9qf is fixed in 2.18.11; 2.18.12 also includes the upstream fix for
+  // CVE-2026-110879.
   implementation(platform("com.fasterxml.jackson:jackson-bom:2.18.12"))
   implementation("redis.clients:jedis:5.2.0")
   implementation(platform("io.netty:netty-bom:4.1.137.Final"))
