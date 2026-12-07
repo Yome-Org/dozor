@@ -20,7 +20,6 @@ data class SignalIngestionResult(
 class SignalIngestionService(
   private val componentByName: Map<String, ComponentId>,
   private val repository: SignalIngestionRepository,
-  private val temporalBucketStore: TemporalBucketStore,
   private val runtimeLoop: EvaluationRuntimeLoop,
   private val diagnosticLogs: Boolean = false,
 ) {
@@ -68,7 +67,6 @@ class SignalIngestionService(
         SignalIngestionResult(SignalIngestionStatus.DUPLICATE, runtimeLoop.queueUtilization())
       }
       SignalAppendResult.INSERTED -> {
-        temporalBucketStore.add(signal)
         runtimeLoop.submitDirty(componentId)
         SignalIngestionResult(SignalIngestionStatus.ACCEPTED, runtimeLoop.queueUtilization())
       }

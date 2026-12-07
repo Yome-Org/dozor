@@ -3,7 +3,6 @@ package com.yome.dozor.bootstrap
 import com.yome.dozor.api.configureSignalApi
 import com.yome.dozor.cache.RedisClientFactory
 import com.yome.dozor.cache.RedisDirtyComponentStore
-import com.yome.dozor.cache.RedisTemporalBucketStore
 import com.yome.dozor.config.AppConfigLoader
 import com.yome.dozor.domain.Component
 import com.yome.dozor.domain.ComponentId
@@ -13,7 +12,6 @@ import com.yome.dozor.engine.CompositeAlertPublisher
 import com.yome.dozor.engine.DeterministicEvaluationEngine
 import com.yome.dozor.engine.EvaluationRuntimeLoop
 import com.yome.dozor.engine.InMemoryDirtyComponentStore
-import com.yome.dozor.engine.NoopTemporalBucketStore
 import com.yome.dozor.engine.SignalIngestionService
 import com.yome.dozor.engine.ThresholdProvider
 import com.yome.dozor.health.HealthCheck
@@ -27,7 +25,9 @@ import com.yome.dozor.persistence.PostgresAlertDeliveryRecorder
 import com.yome.dozor.persistence.PostgresAlertPublisher
 import com.yome.dozor.persistence.PostgresIncidentRepository
 import com.yome.dozor.persistence.PostgresSignalRepository
+import com.yome.dozor.persistence.PostgresSignalRetentionRepository
 import com.yome.dozor.persistence.PostgresStateRepository
+import com.yome.dozor.persistence.SignalRetentionJob
 import com.yome.dozor.propagation.DependencyEdge
 import com.yome.dozor.propagation.DependencyGraph
 import com.yome.dozor.propagation.DeterministicPropagationEngine
@@ -105,12 +105,24 @@ fun main() {
     } else {
       InMemoryDirtyComponentStore()
     }
-  val temporalBucketStore =
-    if (config.redis.enabled) {
-      RedisTemporalBucketStore(RedisClientFactory(config.redis.uri).create())
-    } else {
-      NoopTemporalBucketStore()
-    }
+  val signalRetentionDays =
+    (System.getenv("SIGNAL_RETENTION_DAYS") ?: "30").toIntOrNull()
+      ?: error("SIGNAL_RETENTION_DAYS must be a positive integer")
+  require(signalRetentionDays > 0) { "SIGNAL_RETENTION_DAYS must be a positive integer" }
+  val longestEvaluationWindow =
+    maxOf(
+      parseDuration(config.evaluation.window),
+      parseDuration(config.evaluation.recoveryWindow),
+    )
+  require(java.time.Duration.ofDays(signalRetentionDays.toLong()) >= longestEvaluationWindow) {
+    "SIGNAL_RETENTION_DAYS must be at least the longest evaluation window ($longestEvaluationWindow)"
+  }
+  val retentionJob =
+    SignalRetentionJob(
+      repository = PostgresSignalRetentionRepository(connectionFactory),
+      retention = java.time.Duration.ofDays(signalRetentionDays.toLong()),
+    )
+  retentionJob.start()
 
   val thresholdProvider = ThresholdProvider { componentId ->
     val componentName = components.first { it.id == componentId }.name
@@ -157,7 +169,6 @@ fun main() {
     SignalIngestionService(
       componentByName = componentByName.mapValues { it.value.id },
       repository = signalRepository,
-      temporalBucketStore = temporalBucketStore,
       runtimeLoop = runtimeLoop,
       diagnosticLogs = config.runtime.diagnosticLogs,
     )
@@ -224,6 +235,7 @@ fun main() {
       Thread {
         logger.info("Dozor shutdown: stopping health scheduler and evaluation loop")
         healthScheduler.stop()
+        retentionJob.stop()
         runtimeLoop.stop()
       },
     )

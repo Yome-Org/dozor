@@ -7,20 +7,20 @@ Accepted
 2026-02-22
 
 ## Context
-Dozor requires durable persistence and low-latency temporal reads for evaluation windows.
+Dozor requires durable persistence for signals, component state, and incidents. Evaluation windows are read from Postgres.
 
 ## Decision
-Use Postgres as the system of record and Redis as a performance/cache layer for temporal buckets.
+Use Postgres as the system of record. Redis is used only to track dirty components for evaluation.
 
 ## Alternatives Considered
 - Postgres-only storage
-- Redis-only storage
+- Redis temporal buckets backed by Postgres
 - Time-series database as primary storage
 
 ## Trade-Offs
-- Pros: durability from Postgres, speed from Redis.
-- Cons: dual storage complexity and recovery choreography.
+- Pros: one durable source of truth; Redis remains a small, disposable work queue.
+- Cons: evaluation window queries depend on Postgres indexes and capacity.
 
 ## Consequences
-- Persistence outages trigger degraded internal mode.
-- Redis loss degrades performance but preserves correctness.
+- Redis loss can delay component evaluation, but it does not lose signals or evaluation history.
+- Signal retention keeps Postgres storage bounded without changing incident or component state history.
