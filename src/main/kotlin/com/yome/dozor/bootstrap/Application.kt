@@ -214,13 +214,13 @@ fun main() {
       append(", components=").append(components.size)
       append(", dependencies=").append(edges.size)
       append(", checks=").append(healthChecks.size)
-    }
+    },
   )
 
   if (config.runtime.diagnosticLogs) {
     edges.forEach { edge ->
       logger.info(
-        "Dozor dependency: ${componentNamesById[edge.upstream]} -> ${componentNamesById[edge.downstream]}"
+        "Dozor dependency: ${componentNamesById[edge.upstream]} -> ${componentNamesById[edge.downstream]}",
       )
     }
     healthChecks.forEach { check ->

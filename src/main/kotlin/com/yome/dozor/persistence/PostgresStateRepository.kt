@@ -13,9 +13,9 @@ class PostgresStateRepository(
         statement
           .executeQuery(
             """
-                    SELECT component_id, state
-                    FROM component_state
-                    """
+            SELECT component_id, state
+            FROM component_state
+            """
               .trimIndent(),
           )
           .use { rs ->
@@ -39,23 +39,23 @@ class PostgresStateRepository(
         connection
           .prepareStatement(
             """
-                    INSERT INTO component_state (
-                      component_id,
-                      state,
-                      last_evaluated_at,
-                      last_state_change_at,
-                      version
-                    )
-                    VALUES (?, ?, now(), now(), 1)
-                    ON CONFLICT (component_id) DO UPDATE SET
-                      state = EXCLUDED.state,
-                      last_evaluated_at = EXCLUDED.last_evaluated_at,
-                      last_state_change_at = CASE
-                        WHEN component_state.state <> EXCLUDED.state THEN EXCLUDED.last_state_change_at
-                        ELSE component_state.last_state_change_at
-                      END,
-                      version = component_state.version + 1
-                    """
+            INSERT INTO component_state (
+              component_id,
+              state,
+              last_evaluated_at,
+              last_state_change_at,
+              version
+            )
+            VALUES (?, ?, now(), now(), 1)
+            ON CONFLICT (component_id) DO UPDATE SET
+              state = EXCLUDED.state,
+              last_evaluated_at = EXCLUDED.last_evaluated_at,
+              last_state_change_at = CASE
+                WHEN component_state.state <> EXCLUDED.state THEN EXCLUDED.last_state_change_at
+                ELSE component_state.last_state_change_at
+              END,
+              version = component_state.version + 1
+            """
               .trimIndent(),
           )
           .use { statement ->

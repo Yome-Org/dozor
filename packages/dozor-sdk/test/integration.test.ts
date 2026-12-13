@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { HttpDozorTransport, createDozorClient } from "../src/index.js";
+import { createDozorClient, HttpDozorTransport } from "../src/index.js";
 
 const baseUrl = process.env.DOZOR_INTEGRATION_BASE_URL;
 const knownComponent = process.env.DOZOR_INTEGRATION_COMPONENT;

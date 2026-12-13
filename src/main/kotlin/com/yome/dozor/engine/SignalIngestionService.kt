@@ -34,7 +34,7 @@ class SignalIngestionService(
       componentByName[componentName]
         ?: return SignalIngestionResult(
             SignalIngestionStatus.UNKNOWN_COMPONENT,
-            runtimeLoop.queueUtilization()
+            runtimeLoop.queueUtilization(),
           )
           .also { result ->
             if (diagnosticLogs) {
@@ -45,7 +45,7 @@ class SignalIngestionService(
     if (!runtimeLoop.canAccept()) {
       return SignalIngestionResult(
           SignalIngestionStatus.BACKPRESSURE,
-          runtimeLoop.queueUtilization()
+          runtimeLoop.queueUtilization(),
         )
         .also { result ->
           if (diagnosticLogs) {

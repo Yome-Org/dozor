@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
 import {
+  createDozorClient,
   DozorProtocolError,
   type DozorTransport,
   DozorTransportError,
   DozorValidationError,
-  createDozorClient,
 } from "../src/index.js";
 
 const makeTransport = (response: { status: number; bodyText: string }): DozorTransport => ({

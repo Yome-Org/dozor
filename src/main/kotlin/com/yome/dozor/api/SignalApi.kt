@@ -27,18 +27,19 @@ fun Application.configureSignalApi(ingestion: SignalIngestionService) {
     get("/healthcheck") { call.respondText("""{"status":"ok"}""", ContentType.Application.Json) }
 
     post("/signal") {
-      val request =
-        runCatching { call.receive<SignalRequest>() }
-          .getOrElse {
-            call.respond(
-              HttpStatusCode.BadRequest,
-              ErrorResponse(
-                code = "invalid_json",
-                message = "Request body must be valid JSON",
-              ),
-            )
-            return@post
-          }
+      val request = runCatching {
+        call.receive<SignalRequest>()
+      }
+        .getOrElse {
+          call.respond(
+            HttpStatusCode.BadRequest,
+            ErrorResponse(
+              code = "invalid_json",
+              message = "Request body must be valid JSON",
+            ),
+          )
+          return@post
+        }
 
       val component = request.component.trim()
       if (component.isEmpty()) {
@@ -67,15 +68,16 @@ fun Application.configureSignalApi(ingestion: SignalIngestionService) {
         return@post
       }
 
-      val occurredAt =
-        runCatching { Instant.parse(request.occurredAt) }
-          .getOrElse {
-            call.respond(
-              HttpStatusCode.BadRequest,
-              ErrorResponse("validation_error", "occurredAt must be ISO-8601 instant"),
-            )
-            return@post
-          }
+      val occurredAt = runCatching {
+        Instant.parse(request.occurredAt)
+      }
+        .getOrElse {
+          call.respond(
+            HttpStatusCode.BadRequest,
+            ErrorResponse("validation_error", "occurredAt must be ISO-8601 instant"),
+          )
+          return@post
+        }
 
       val idempotencyKey =
         call.request.headers["Idempotency-Key"]?.takeIf { it.isNotBlank() }
@@ -96,7 +98,7 @@ fun Application.configureSignalApi(ingestion: SignalIngestionService) {
 }
 
 private suspend fun io.ktor.server.application.ApplicationCall.respondResult(
-  result: SignalIngestionResult
+  result: SignalIngestionResult,
 ) {
   when (result.status) {
     SignalIngestionStatus.ACCEPTED ->

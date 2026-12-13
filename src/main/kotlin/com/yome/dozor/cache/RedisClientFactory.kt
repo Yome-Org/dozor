@@ -1,7 +1,7 @@
 package com.yome.dozor.cache
 
-import redis.clients.jedis.JedisPooled
+import redis.clients.jedis.RedisClient
 
 class RedisClientFactory(private val uri: String) {
-  fun create(): JedisPooled = JedisPooled(uri)
+  fun create(): RedisClient = RedisClient.create(uri)
 }

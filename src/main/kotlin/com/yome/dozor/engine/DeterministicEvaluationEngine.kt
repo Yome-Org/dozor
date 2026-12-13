@@ -46,8 +46,9 @@ class DeterministicEvaluationEngine(
 
       if (diagnosticLogs && previousState != evaluated) {
         val windowStart = now.minus(thresholdConfig.window)
-        val windowSignals =
-          signals.filter { !it.occurredAt.isAfter(now) && !it.occurredAt.isBefore(windowStart) }
+        val windowSignals = signals.filter {
+          !it.occurredAt.isAfter(now) && !it.occurredAt.isBefore(windowStart)
+        }
         val criticalCount = windowSignals.count { it.severity == Severity.CRITICAL }
         val warningCount = windowSignals.count { it.severity == Severity.WARNING }
         println(
@@ -58,10 +59,9 @@ class DeterministicEvaluationEngine(
 
     val effective = propagationEngine.propagate(isolated.withUnknownDefaults(graph), graph)
     if (diagnosticLogs) {
-      val changedEffective =
-        effective.filter { (componentId, state) ->
-          (previousEffective[componentId] ?: ComponentState.UNKNOWN) != state
-        }
+      val changedEffective = effective.filter { (componentId, state) ->
+        (previousEffective[componentId] ?: ComponentState.UNKNOWN) != state
+      }
       for ((componentId, state) in changedEffective) {
         val previous = previousEffective[componentId] ?: ComponentState.UNKNOWN
         println(
@@ -83,7 +83,7 @@ class DeterministicEvaluationEngine(
     alertPublisher.publish(
       transition,
       AlertSnapshot(effectiveStates = effective, graph = graph),
-      now
+      now,
     )
 
     return EvaluationResult(
@@ -95,7 +95,7 @@ class DeterministicEvaluationEngine(
   }
 
   private fun Map<ComponentId, ComponentState>.withUnknownDefaults(
-    graph: DependencyGraph
+    graph: DependencyGraph,
   ): Map<ComponentId, ComponentState> {
     val copy = this.toMutableMap()
     for (componentId in graph.components()) {

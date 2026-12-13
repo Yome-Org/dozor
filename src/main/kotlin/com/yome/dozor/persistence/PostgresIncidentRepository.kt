@@ -13,10 +13,10 @@ class PostgresIncidentRepository(
       connection
         .prepareStatement(
           """
-                SELECT id, root_component_id, started_at, resolved_at, status
-                FROM incidents
-                WHERE status = 0
-                """
+          SELECT id, root_component_id, started_at, resolved_at, status
+          FROM incidents
+          WHERE status = 0
+          """
             .trimIndent(),
         )
         .use { statement ->
@@ -48,10 +48,10 @@ class PostgresIncidentRepository(
           connection
             .prepareStatement(
               """
-                        INSERT INTO incidents (id, root_component_id, started_at, resolved_at, status)
-                        VALUES (?, ?, ?, ?, ?)
-                        ON CONFLICT (id) DO NOTHING
-                        """
+              INSERT INTO incidents (id, root_component_id, started_at, resolved_at, status)
+              VALUES (?, ?, ?, ?, ?)
+              ON CONFLICT (id) DO NOTHING
+              """
                 .trimIndent(),
             )
             .use { statement ->
@@ -71,10 +71,10 @@ class PostgresIncidentRepository(
           connection
             .prepareStatement(
               """
-                        UPDATE incidents
-                        SET status = ?, resolved_at = ?
-                        WHERE id = ? AND status = 0
-                        """
+              UPDATE incidents
+              SET status = ?, resolved_at = ?
+              WHERE id = ? AND status = 0
+              """
                 .trimIndent(),
             )
             .use { statement ->

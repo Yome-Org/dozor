@@ -18,8 +18,9 @@ class DeterministicStateEvaluator : StateEvaluator {
     }
 
     val windowStart = now.minus(config.window)
-    val windowSignals =
-      signals.filter { !it.occurredAt.isAfter(now) && !it.occurredAt.isBefore(windowStart) }
+    val windowSignals = signals.filter {
+      !it.occurredAt.isAfter(now) && !it.occurredAt.isBefore(windowStart)
+    }
     if (windowSignals.isEmpty()) {
       return ComponentState.UNKNOWN
     }
@@ -38,12 +39,11 @@ class DeterministicStateEvaluator : StateEvaluator {
       previousState == ComponentState.CRITICAL || previousState == ComponentState.DEGRADED
     if (inRecovery) {
       val recoveryStart = now.minus(config.recoveryWindow)
-      val hasRecentNonInfoSignals =
-        signals.any {
-          !it.occurredAt.isAfter(now) &&
-            it.occurredAt.isAfter(recoveryStart) &&
-            it.severity != Severity.INFO
-        }
+      val hasRecentNonInfoSignals = signals.any {
+        !it.occurredAt.isAfter(now) &&
+          it.occurredAt.isAfter(recoveryStart) &&
+          it.severity != Severity.INFO
+      }
       return if (!hasRecentNonInfoSignals) ComponentState.HEALTHY else previousState
     }
 

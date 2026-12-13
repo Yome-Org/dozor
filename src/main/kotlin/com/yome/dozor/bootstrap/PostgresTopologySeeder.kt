@@ -17,10 +17,10 @@ class PostgresTopologySeeder(
         connection
           .prepareStatement(
             """
-                    INSERT INTO components (id, name, description, created_at)
-                    VALUES (?, ?, NULL, now())
-                    ON CONFLICT (id) DO NOTHING
-                    """
+            INSERT INTO components (id, name, description, created_at)
+            VALUES (?, ?, NULL, now())
+            ON CONFLICT (id) DO NOTHING
+            """
               .trimIndent(),
           )
           .use { statement ->
@@ -35,10 +35,10 @@ class PostgresTopologySeeder(
         connection
           .prepareStatement(
             """
-                    INSERT INTO dependencies (upstream_component_id, downstream_component_id)
-                    VALUES (?, ?)
-                    ON CONFLICT DO NOTHING
-                    """
+            INSERT INTO dependencies (upstream_component_id, downstream_component_id)
+            VALUES (?, ?)
+            ON CONFLICT DO NOTHING
+            """
               .trimIndent(),
           )
           .use { statement ->
