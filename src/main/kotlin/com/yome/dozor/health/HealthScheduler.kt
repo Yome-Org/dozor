@@ -75,7 +75,7 @@ class HealthScheduler(
 
     if (diagnosticLogs && result.healthy && previousFailures > 0) {
       println(
-        "health-check ok component=${check.component} url=${check.url} details=${result.details}"
+        "health-check ok component=${check.component} url=${check.url} details=${result.details}",
       )
     }
 

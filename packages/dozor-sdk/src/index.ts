@@ -20,11 +20,11 @@ export type {
   DozorResponseHookPayload,
   DozorRetryDecisionContext,
   DozorRetryPolicy,
+  DozorSdkError,
   DozorSendSignalOptions,
   DozorSeverity,
   DozorSignalRequest,
   DozorSignalResult,
-  DozorSdkError,
   DozorTransport,
   DozorTransportResponse,
 } from "./types.js";

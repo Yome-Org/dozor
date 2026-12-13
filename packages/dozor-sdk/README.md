@@ -35,6 +35,7 @@ if (!result.ok) {
 ## What `sendSignal` Guarantees
 
 `DozorClient#sendSignal(payload, options?)`:
+
 - validates request payload before sending
 - sends through configured transport
 - validates response schema after receiving
@@ -100,9 +101,11 @@ const client = createDozorClient({
 The client works with any transport implementing `DozorTransport`.
 
 Included now:
+
 - `HttpDozorTransport`
 
 Planned extensions:
+
 - `MqTransport`
 - `WsTransport`
 

@@ -31,11 +31,11 @@ describe("HttpDozorTransport", () => {
 
     const init = fetchMock.mock.calls[0]?.[1];
     expect(init?.method).toBe("POST");
-    expect((init?.headers as Record<string, string>)["content-type"]).toBe("application/json");
-    expect((init?.headers as Record<string, string>)["x-service"]).toBe("catalog");
-    expect((init?.headers as Record<string, string>)["idempotency-key"]).toBe(
-      "catalog:runtime:warning:123",
-    );
+    expect(init?.headers).toMatchObject({
+      "content-type": "application/json",
+      "x-service": "catalog",
+      "idempotency-key": "catalog:runtime:warning:123",
+    });
 
     const body = JSON.parse(String(init?.body));
     expect(body).toEqual({

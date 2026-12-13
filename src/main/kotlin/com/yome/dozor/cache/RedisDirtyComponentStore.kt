@@ -3,10 +3,10 @@ package com.yome.dozor.cache
 import com.yome.dozor.domain.ComponentId
 import com.yome.dozor.engine.DirtyComponentStore
 import java.util.UUID
-import redis.clients.jedis.JedisPooled
+import redis.clients.jedis.RedisClient
 
 class RedisDirtyComponentStore(
-  private val jedis: JedisPooled,
+  private val jedis: RedisClient,
   private val key: String = "dozor:dirty:components",
 ) : DirtyComponentStore {
   override fun markDirty(componentId: ComponentId) {

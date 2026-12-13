@@ -8,7 +8,6 @@ import {
 import type {
   DozorClientOptions,
   DozorErrorHookPayload,
-  DozorHooks,
   DozorRedactedSignalRequest,
   DozorRequestHookPayload,
   DozorResponseHookPayload,

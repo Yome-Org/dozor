@@ -16,11 +16,11 @@ class PostgresSignalRepository(
       connection
         .prepareStatement(
           """
-                SELECT component_id, severity, occurred_at
-                FROM signals
-                WHERE component_id = ?
-                ORDER BY occurred_at DESC
-                """
+          SELECT component_id, severity, occurred_at
+          FROM signals
+          WHERE component_id = ?
+          ORDER BY occurred_at DESC
+          """
             .trimIndent(),
         )
         .use { statement ->
@@ -52,10 +52,10 @@ class PostgresSignalRepository(
       connection
         .prepareStatement(
           """
-                INSERT INTO signals (id, component_id, severity, source, occurred_at, ingested_at, idempotency_key)
-                VALUES (?, ?, ?, ?, ?, ?, ?)
-                ON CONFLICT DO NOTHING
-                """
+          INSERT INTO signals (id, component_id, severity, source, occurred_at, ingested_at, idempotency_key)
+          VALUES (?, ?, ?, ?, ?, ?, ?)
+          ON CONFLICT DO NOTHING
+          """
             .trimIndent(),
         )
         .use { statement ->

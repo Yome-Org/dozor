@@ -136,9 +136,9 @@ class EvaluationEnginePostgresIntegrationTest {
       connection.createStatement().use { statement ->
         statement.execute(
           """
-                    TRUNCATE TABLE alerts, incidents, component_state, signals, dependencies, components
-                    RESTART IDENTITY CASCADE
-                    """
+          TRUNCATE TABLE alerts, incidents, component_state, signals, dependencies, components
+          RESTART IDENTITY CASCADE
+          """
             .trimIndent(),
         )
       }
@@ -150,9 +150,9 @@ class EvaluationEnginePostgresIntegrationTest {
       connection
         .prepareStatement(
           """
-                INSERT INTO components (id, name, description, created_at)
-                VALUES (?, ?, NULL, ?)
-                """
+          INSERT INTO components (id, name, description, created_at)
+          VALUES (?, ?, NULL, ?)
+          """
             .trimIndent(),
         )
         .use { statement ->
@@ -172,9 +172,9 @@ class EvaluationEnginePostgresIntegrationTest {
       connection
         .prepareStatement(
           """
-                INSERT INTO dependencies (upstream_component_id, downstream_component_id)
-                VALUES (?, ?)
-                """
+          INSERT INTO dependencies (upstream_component_id, downstream_component_id)
+          VALUES (?, ?)
+          """
             .trimIndent(),
         )
         .use { statement ->
@@ -193,9 +193,9 @@ class EvaluationEnginePostgresIntegrationTest {
       connection
         .prepareStatement(
           """
-                INSERT INTO signals (id, component_id, severity, source, occurred_at, ingested_at, idempotency_key)
-                VALUES (?, ?, ?, ?, ?, ?, ?)
-                """
+          INSERT INTO signals (id, component_id, severity, source, occurred_at, ingested_at, idempotency_key)
+          VALUES (?, ?, ?, ?, ?, ?, ?)
+          """
             .trimIndent(),
         )
         .use { statement ->
