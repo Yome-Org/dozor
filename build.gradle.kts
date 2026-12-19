@@ -39,7 +39,7 @@ dependencies {
     // GHSA-j288-q9x7-2f5v is fixed in 3.18.0; remove when all parents resolve to that or newer.
     implementation("org.apache.commons:commons-lang3:3.20.0")
     // GHSA-ghc9-756g-vrcv; remove when all parents resolve to 20260719 or newer.
-    implementation("org.json:json:20260814")
+    implementation("org.json:json:20261213")
   }
 
   testImplementation(kotlin("test"))
